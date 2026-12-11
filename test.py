@@ -33,4 +33,18 @@ class GenomeTest (unittest.TestCase):
         spec = genome.Genome.get_gene_spec()
         self.assertIsNotNone(spec)
 
+    def testGeneSpecHasLinkLength(self):
+        spec = genome.Genome.get_gene_spec()
+        self.assertIsNotNone(spec['link-length'])
+
+    def testGeneSpecHasLinkLength(self):
+            spec = genome.Genome.get_gene_spec()
+            # print(spec)
+            self.assertIsNotNone(spec['link-length']["ind"])
+
+    def testGeneSpecScale(self):
+        spec = genome.Genome.get_gene_spec()
+        gene = genome.Genome.get_random_gene(20)
+        self.assertGreater(gene[spec["link-length"]["ind"]], 0)
+
 unittest.main()
